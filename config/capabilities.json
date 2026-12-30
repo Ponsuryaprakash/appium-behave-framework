@@ -1,0 +1,44 @@
+{
+  "appium_server": "http://127.0.0.1:4723",
+  "devices": {
+    "Android - Pixel 8 (Emulator)": {
+      "platformName": "Android",
+      "appium:automationName": "UiAutomator2",
+      "appium:deviceName": "emulator-5554",
+      "appium:platformVersion": "14.0",
+      "appium:appPackage": "com.swaglabsmobileapp",
+      "appium:appActivity": "com.swaglabsmobileapp.SplashActivity",
+      "appium:noReset": false
+    },
+    "Android - Pixel 8 Pro (Emulator)": {
+        "platformName": "android",
+        "appium:automationName": "UIAutomator2",
+        "appium:deviceName": "Pixel_8_Pro",
+        "appium:app": "C:\\Users\\ponsu\\Downloads\\Android.SauceLabs.Mobile.Sample.app.2.6.0.apk",
+        "appium:appPackage": "com.swaglabsmobileapp",
+        "appium:appActivity": "com.swaglabsmobileapp.MainActivity",
+        "appium:appWaitActivity": "com.swaglabsmobileapp.*",
+        "appium:newCommandTimeout": 3600,
+        "appium:uiautomator2ServerLaunchTimeout": 60000,
+        "appium:adbExecTimeout": 60000,
+        "appium:skipUnlock": true,
+        "appium:nativeWebScreenshot": true
+    },
+    "Android - Real Device (USB)": {
+      "platformName": "Android",
+      "appium:automationName": "UiAutomator2",
+      "appium:deviceName": "Android Device",
+      "appium:appPackage": "com.swaglabsmobileapp",
+      "appium:appActivity": "com.swaglabsmobileapp.SplashActivity",
+      "appium:noReset": true
+    },
+    "iOS - iPhone 15 Pro (Simulator)": {
+      "platformName": "iOS",
+      "appium:automationName": "XCUITest",
+      "appium:deviceName": "iPhone 15 Pro",
+      "appium:platformVersion": "17.5",
+      "appium:bundleId": "com.saucelabs.SwagLabsMobileApp",
+      "appium:noReset": false
+    }
+  }
+}
