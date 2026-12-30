@@ -14,7 +14,7 @@
         "platformName": "android",
         "appium:automationName": "UIAutomator2",
         "appium:deviceName": "Pixel_8_Pro",
-        "appium:app": "C:\\Users\\ponsu\\Downloads\\Android.SauceLabs.Mobile.Sample.app.2.6.0.apk",
+        "appium:app": "test/android/sauce-labs.apk",
         "appium:appPackage": "com.swaglabsmobileapp",
         "appium:appActivity": "com.swaglabsmobileapp.MainActivity",
         "appium:appWaitActivity": "com.swaglabsmobileapp.*",
