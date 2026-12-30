@@ -2,17 +2,20 @@ import base64
 import html
 import os
 from datetime import datetime
+from appium.webdriver.webdriver import WebDriver
 
 
 class CustomReportGenerator:
-    def __init__(self, device_profile: str):
+    def __init__(self, device_profile: str) -> None:
+        """Initialize report state for a run on the named device profile."""
         self.device_profile = device_profile
         self.start_time = datetime.now()
         self.scenarios: list[dict] = []
         self._current_scenario: dict | None = None
         self._current_step: dict | None = None
 
-    def start_scenario(self, name: str, feature: str, tags: list[str]):
+    def start_scenario(self, name: str, feature: str, tags: list[str]) -> None:
+        """Start collecting report data for a scenario."""
         self._current_scenario = {
             "name": name,
             "feature": feature,
@@ -26,7 +29,8 @@ class CustomReportGenerator:
         }
         self._current_step = None
 
-    def begin_step(self, keyword: str, name: str):
+    def begin_step(self, keyword: str, name: str) -> None:
+        """Start collecting events for the current scenario step."""
         if not self._current_scenario:
             return
         self._current_step = {
@@ -35,7 +39,8 @@ class CustomReportGenerator:
             "events": [],
         }
 
-    def record_event(self, message: str = "", screenshot: bytes | None = None):
+    def record_event(self, message: str = "", screenshot: bytes | None = None) -> None:
+        """Add a message and optional PNG screenshot to the current step."""
         if not self._current_scenario or not self._current_step:
             return
         self._current_step["events"].append({
@@ -46,7 +51,15 @@ class CustomReportGenerator:
             ),
         })
 
-    def record_step(self, keyword: str, name: str, status: str, duration: float, error_msg: str | None = None):
+    def record_step(
+        self,
+        keyword: str,
+        name: str,
+        status: str,
+        duration: float,
+        error_msg: str | None = None,
+    ) -> None:
+        """Store a step's outcome, duration, and optional failure message."""
         if not self._current_scenario:
             return
         step = self._current_step or {
@@ -65,7 +78,8 @@ class CustomReportGenerator:
             self._current_scenario["status"] = "FAILED"
             self._current_scenario["error_message"] = error_msg
 
-    def attach_failure_artifacts(self, driver):
+    def attach_failure_artifacts(self, driver: WebDriver | None) -> None:
+        """Attach the driver's screenshot and page source to the current scenario."""
         if not self._current_scenario or not driver:
             return
         try:
@@ -78,7 +92,8 @@ class CustomReportGenerator:
         except Exception:
             pass
 
-    def end_scenario(self, status: str, duration: float):
+    def end_scenario(self, status: str, duration: float) -> None:
+        """Finalize and store the current scenario's result and duration."""
         if not self._current_scenario:
             return
         self._current_scenario["status"] = status.upper()
@@ -87,6 +102,7 @@ class CustomReportGenerator:
         self._current_scenario = None
 
     def generate_html(self) -> str:
+        """Write timestamped and latest HTML reports and return the latest path."""
         end_time = datetime.now()
         total_duration = round((end_time - self.start_time).total_seconds(), 2)
         total = len(self.scenarios)

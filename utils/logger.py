@@ -4,6 +4,7 @@ from datetime import datetime
 
 
 def get_logger(name: str = "AppiumFramework") -> logging.Logger:
+    """Return a named logger writing formatted messages to console and daily log."""
     log_dir = os.path.join(os.getcwd(), "reports", "logs")
     os.makedirs(log_dir, exist_ok=True)
     log_file = os.path.join(log_dir, f"execution_{datetime.now().strftime('%Y%m%d')}.log")

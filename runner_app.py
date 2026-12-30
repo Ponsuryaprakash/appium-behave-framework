@@ -13,6 +13,7 @@ st.set_page_config(
 
 
 def load_device_profiles() -> list[str]:
+    """Return the configured device profile names."""
     config_path = os.path.join("config", "capabilities.json")
     with open(config_path, "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -20,6 +21,7 @@ def load_device_profiles() -> list[str]:
 
 
 def discover_scenarios(features_dir: str = "features") -> dict[str, str]:
+    """Map display labels to scenario names found under a feature directory."""
     scenarios = {}
     for root, _, files in os.walk(features_dir):
         for file in sorted(files):

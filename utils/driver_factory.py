@@ -3,6 +3,7 @@ import os
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
 from appium.options.ios import XCUITestOptions
+from appium.webdriver.webdriver import WebDriver
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -10,7 +11,8 @@ logger = get_logger(__name__)
 
 class DriverFactory:
     @staticmethod
-    def create_driver(device_profile_name: str):
+    def create_driver(device_profile_name: str) -> WebDriver:
+        """Create an Appium driver from a named profile in capabilities.json."""
         config_path = os.path.join(os.getcwd(), "config", "capabilities.json")
         with open(config_path, "r", encoding="utf-8") as f:
             config = json.load(f)

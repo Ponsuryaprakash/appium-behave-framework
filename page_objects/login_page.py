@@ -9,7 +9,10 @@ if TYPE_CHECKING:
 
 
 class LoginPage(BasePage):
-    def __init__(self, driver: WebDriver, context: "CustomContext"):
+    """Provide platform-specific locators and actions for the login screen."""
+
+    def __init__(self, driver: WebDriver, context: "CustomContext") -> None:
+        """Initialize the login page with the scenario's driver and context."""
         super().__init__(driver, context)
        
 
@@ -34,14 +37,17 @@ class LoginPage(BasePage):
         "ios": (AppiumBy.ACCESSIBILITY_ID, "test-Error message"),
     }
 
-    def login(self, username: str, password: str):
+    def login(self, username: str, password: str) -> None:
+        """Enter credentials and submit the login form."""
         self.type_text(self.USERNAME_INPUT, username)
         self.type_text(self.PASSWORD_INPUT, password, screenshot=True)
         self.click(self.LOGIN_BUTTON)
 
     def is_products_screen_displayed(self) -> bool:
+        """Return whether the products catalog header is visible."""
         return self.is_displayed(self.PRODUCTS_HEADER)
 
     def get_error_message(self) -> str:
+        """Return the visible login error message."""
         return self.get_text(self.ERROR_BANNER)
 
